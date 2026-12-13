@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Add agentic-dev-workflow to an existing repo. Never overwrites a file that already exists.
-# For a new repo, use the template repo instead (see docs/02-rollout-guide.md).
+# For a new repo, use the template repo instead (create a repo from it with "Use this template").
 #
 #   scripts/install.sh /path/to/repo
 set -euo pipefail

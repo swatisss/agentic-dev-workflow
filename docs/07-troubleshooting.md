@@ -35,3 +35,9 @@ Navigator checks each finding against the code and pushes back with a reason whe
 
 **Install script said "kept existing" for AGENTS.md or CLAUDE.md.**
 Your repo already had one. Merge the kit's sections in by hand from `template/AGENTS.md`, keeping your own facts.
+
+**Windows: `check.sh` says "tool copies out of date" on a fresh repo.**
+Git converted line endings. The template's `.gitattributes` forces LF; if your repo predates it, copy that file in, then run `git add --renormalize .` and `git rm --cached -r . && git reset --hard`.
+
+**Windows: `tests/test-kit.sh` fails the JSON and YAML checks.**
+It calls `python3` and needs PyYAML. Install Python, `python -m pip install pyyaml`, and make sure `python3` is on the PATH (the Microsoft Store stub doesn't count).

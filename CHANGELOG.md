@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.1 (13 Dec 2026)
+
+- Found in the first pilot run: on Windows, git's autocrlf made `sync.sh --check` and `check.sh` report a fresh repo as out of date. Added `.gitattributes` (LF everywhere) to the kit and the template.
+- tests/test-kit.sh needs `python3` and PyYAML; troubleshooting now says so for Windows.
+- Rollout material moved out of the repo to the internal wiki.
+
 ## 2.0.0 (11 Dec 2026)
 
 - The kit is named agentic-dev-workflow (it was navigator-kit). Navigator stays the assistant's name.

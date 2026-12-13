@@ -10,7 +10,6 @@ Nothing is mandatory beyond a small floor (no secrets, tests pass, a person merg
 
 | You are | Read | Time |
 | --- | --- | --- |
-| Rolling this out to teams | [docs/02-rollout-guide.md](docs/02-rollout-guide.md) | 20 min |
 | A developer using it | [docs/03-developer-guide.md](docs/03-developer-guide.md) | 10 min |
 | Curious how it works | [docs/01-how-it-works.md](docs/01-how-it-works.md) | 10 min |
 | Setting up a tool | [docs/04-tool-setup.md](docs/04-tool-setup.md) | 5 min per tool |
@@ -38,7 +37,7 @@ agentic-dev-workflow/
 ├── README.md                 this file
 ├── VERSION                   kit version
 ├── CHANGELOG.md, CREDITS.md
-├── docs/                     guides for rollout, developers, tools and maintainers
+├── docs/                     guides for developers, tools and maintainers
 ├── scripts/
 │   ├── install.sh            add the kit to an existing repo (never overwrites)
 │   └── drift-report.sh       compare a repo with the central kit
