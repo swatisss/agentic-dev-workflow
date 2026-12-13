@@ -16,7 +16,7 @@ Say "skip the questions". If it keeps asking what the code could answer, add the
 Say "go deeper". If this happens often, tell the kit owner; the rule for when to ask may need tightening.
 
 **A skill isn't found.**
-Community skills are optional; Navigator does the step itself and says which skill was missing. For our own skills, run `bash scripts/agentic/check.sh`, then `bash scripts/agentic/sync.sh`.
+All skills are bundled, so a missing one means the folder was deleted or the copies are out of date. run `bash scripts/agentic/check.sh`, then `bash scripts/agentic/sync.sh`.
 
 **`check.sh` says the tool copies are out of date.**
 Someone edited a source without syncing, or edited a generated file. Run `bash scripts/agentic/sync.sh` and commit the result.

@@ -9,7 +9,7 @@ Help the developer write a skill (or an agent definition) that works in Claude C
 
 ## 1. Look first
 
-Check `.claude/skills/`, `.agentic/` and `docs/agentic/COMMUNITY-SKILLS.md` for something that already does the job. Improving an existing skill beats adding a new one. If a community skill fits, suggest installing it instead.
+Check `.claude/skills/`, `.agentic/` and `docs/agentic/BUNDLED-SKILLS.md` for something that already does the job. Improving an existing skill beats adding a new one. If a community skill fits, suggest installing it instead.
 
 ## 2. Watch it fail
 

@@ -29,7 +29,7 @@ Run `scripts/agentic/sync.sh`. It copies the skills and agents into the folders 
 
 Offer each one in a line; do only what the developer says yes to. These install things on the developer's machine, so never run them without a yes.
 
-1. **Community skills** (Matt Pocock's skills, Ponytail): show the install command for the tool they use, from `docs/agentic/COMMUNITY-SKILLS.md`.
+1. **Bundled skills**: nothing to install. Mention that Matt Pocock's skills read per-repo config, and offer `setup-matt-pocock-skills` once (issue tracker, labels).
 2. **Secret scan before each commit:** `pre-commit install` (needs `pip install pre-commit` first).
 3. **CODEOWNERS:** ask for the team handles for the risk paths, or leave the TODO.
 4. **CI risk paths:** copy the risk paths into `.github/workflows/agentic-guardrails.yml` so CI agrees with AGENTS.md.

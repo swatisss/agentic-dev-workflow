@@ -4,7 +4,7 @@ Navigator is your pair-programming partner. You drive; it navigates. This page i
 
 ## First time in a repo
 
-1. Install the community skills for your tool (optional, five minutes): see `docs/agentic/COMMUNITY-SKILLS.md` in the repo.
+1. Nothing to install: every skill Navigator uses is bundled in the repo (`docs/agentic/BUNDLED-SKILLS.md`).
 2. Open the repo in your tool and say `setup`. If the project facts are already filled in, it just checks everything's wired up.
 3. In Copilot, pick **navigator** in the agent picker. In Claude Code and Cursor it's on already.
 

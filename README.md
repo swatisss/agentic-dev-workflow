@@ -1,6 +1,6 @@
 # agentic-dev-workflow
 
-An AI-assisted development workflow for teams using Claude Code, GitHub Copilot or Cursor, with Navigator, a pair-programming assistant that runs it. Version 2.0.1.
+An AI-assisted development workflow for teams using Claude Code, GitHub Copilot or Cursor, with Navigator, a pair-programming assistant that runs it. Version 2.1.0.
 
 Every developer gets **Navigator**, a pair-programming assistant that runs the workflow for them: it picks how much process a task needs, asks questions only when the ask is unclear, calls the right skill at each step, has the work checked by a **reviewer** in a fresh context, and comes back to the developer at four set points. Developers hand over the judgment, not the decisions.
 
@@ -55,7 +55,9 @@ agentic-dev-workflow/
 
 ## Our own pieces
 
-Two agents and seven skills, all optional except the floor:
+Two agents and seven skills of our own, all optional except the floor. Bundled third-party skills are listed below the table.
+
+
 
 | Piece | What it does |
 | --- | --- |
@@ -69,7 +71,7 @@ Two agents and seven skills, all optional except the floor:
 | debug | Root cause before any fix, ends with a regression test |
 | skill-builder | Writes and tests new skills and agents the team's way |
 
-Community skills (Matt Pocock's skills, Ponytail) are called by name when installed. See `template/docs/agentic/COMMUNITY-SKILLS.md`.
+**Bundled third-party skills (MIT):** Matt Pocock's skills, Ponytail and selected Superpowers skills ship inside the template, so developers install nothing. See `template/docs/agentic/BUNDLED-SKILLS.md` and `template/.agentic/third-party/LICENSES.md`.
 
 ## Test the kit
 

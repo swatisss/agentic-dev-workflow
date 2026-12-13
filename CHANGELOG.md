@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.0 (13 Dec 2026)
+
+- Bundled third-party skills so developers install nothing: 16 of Matt Pocock's, Ponytail (2), and 8 of Superpowers (the ones we had not already adapted). MIT licences and pinned commits in `template/.agentic/third-party/LICENSES.md`.
+- `docs/agentic/COMMUNITY-SKILLS.md` replaced by `BUNDLED-SKILLS.md`. Navigator no longer says "if installed".
+- Tests: UTF-8 frontmatter read, bundled-skill count.
+
 ## 2.0.1 (13 Dec 2026)
 
 - Found in the first pilot run: on Windows, git's autocrlf made `sync.sh --check` and `check.sh` report a fresh repo as out of date. Added `.gitattributes` (LF everywhere) to the kit and the template.

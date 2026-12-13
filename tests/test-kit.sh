@@ -21,7 +21,7 @@ git add -A; git commit -qm init
 
 bash "$KIT_DIR/scripts/install.sh" "$REPO" > "$WORK/install1.log"
 t "install adds AGENTS.md"              "[ -f AGENTS.md ]"
-t "install adds the 7 skills"           "[ \$(ls .claude/skills | wc -l) -eq 7 ]"
+t "install adds our 7 skills and the bundled ones" "[ \$(ls .claude/skills | wc -l) -ge 33 ] && [ -f .claude/skills/verify-done/SKILL.md ] && [ -f .claude/skills/tdd/SKILL.md ] && [ -f .claude/skills/ponytail/SKILL.md ]"
 t "install keeps an existing file"      "grep -q '@sample/team' .github/CODEOWNERS && grep -q 'kept existing  .github/CODEOWNERS' '$WORK/install1.log'"
 t "install records the kit version"     "[ \"\$(cat .agentic/kit-version)\" = \"\$(cat '$KIT_DIR/VERSION')\" ]"
 t "Copilot gets Navigator and reviewer" "[ -f .github/agents/navigator.agent.md ] && [ -f .github/agents/reviewer.agent.md ]"
@@ -36,7 +36,7 @@ t "check.sh warns about TODO facts"     "bash scripts/agentic/check.sh > '$WORK/
 t "all frontmatter is valid YAML"       "python3 - <<'PY'
 import glob,yaml,sys
 for f in glob.glob('.claude/skills/*/SKILL.md')+glob.glob('.claude/agents/*.md')+glob.glob('.github/agents/*.md')+glob.glob('.cursor/rules/*.mdc'):
-    d=yaml.safe_load(open(f).read().split('---')[1]); assert d.get('description'), f
+    d=yaml.safe_load(open(f,encoding='utf8').read().split('---')[1]); assert d.get('description'), f
 PY"
 t "drift report: clean after install"   "bash '$KIT_DIR/scripts/drift-report.sh' '$REPO'"
 

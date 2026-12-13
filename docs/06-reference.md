@@ -19,19 +19,16 @@
 | debug | A bug, failing test, error or incident | Root cause, fix, regression test; stops after three failed fixes |
 | skill-builder | Writing or changing a skill or agent | A tested skill, synced to all tools, ready for a PR to the kit |
 
-## Community skills Navigator calls
+## Bundled third-party skills
 
-| Skill | From | When |
+All are in each repo's skills folder. The full list, with what Navigator uses each for, is in `docs/agentic/BUNDLED-SKILLS.md`; licences and pins are in `.agentic/third-party/LICENSES.md`.
+
+| Pack | Author | Used for |
 | --- | --- | --- |
-| grill-me | Matt Pocock | Standard, when the ask is unclear |
-| grill-with-docs | Matt Pocock | Critical work and inception |
-| to-questionnaire | Matt Pocock | Decisions the developer doesn't own |
-| prototype | Matt Pocock | Spikes |
-| tdd | Matt Pocock | Standard and Critical builds |
-| pr | Matt Pocock | Ready for PR |
-| code-review, improve-codebase-architecture | Matt Pocock | Extra review and refactors |
-| Ponytail | Dietrich Gebert | Every build step |
-| /code-review, /security-review | Claude Code, bundled | Reviewer, for Claude Code users |
+| Matt Pocock's skills | Matt Pocock | Questions, specs and tickets, prototype, tdd, code-review, pr, architecture, retro |
+| Ponytail | Dietrich Gebert | Lean building at every build step |
+| Superpowers (selected) | Jesse Vincent | Plans, subagent-driven execution, worktrees, review handling, finishing a branch |
+| /code-review, /security-review | Claude Code, built in | Reviewer, for Claude Code users |
 
 ## Files in each repo
 
@@ -52,7 +49,7 @@
 | `.github/CODEOWNERS` | Team | Routes risk paths to owners |
 | `.pre-commit-config.yaml` | Kit | Secret scan before each commit |
 | `docs/agentic/BRIEF.template.md` | Kit | One-page brief for Critical work |
-| `docs/agentic/COMMUNITY-SKILLS.md` | Kit | Install commands |
+| `docs/agentic/BUNDLED-SKILLS.md` | Kit | What's bundled and how to update |
 | `docs/decisions/`, `docs/features/`, `docs/architecture/` | Team | Living docs |
 | `scripts/agentic/sync.sh` | Kit | Builds each tool's copies; `--check` reports drift |
 | `scripts/agentic/check.sh` | Kit | Health check |

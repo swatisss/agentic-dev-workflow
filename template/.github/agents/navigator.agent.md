@@ -42,7 +42,7 @@ Otherwise ask nothing. Rules for questions:
 
 ## 3. The steps for each type of work
 
-Use the skills below by name. If a skill isn't installed, do the step yourself and say which skill was missing.
+Use the skills below by name. They're all bundled in this repo's skills folder. If one is somehow missing, do the step yourself and say which.
 
 | Type | Steps |
 | --- | --- |
@@ -62,7 +62,7 @@ By level:
 | Check | Run it once and show the output | Reviewer on commits and before the PR | Reviewer on the brief, commits and before the PR; then `critical-readiness` |
 | Ship | Push to a `spike/` branch only. Never merge | `pr` | `pr`, naming the brief, living doc and decision records |
 
-Ponytail, if installed, applies to every build step. The lean-code rules in AGENTS.md apply either way.
+The `ponytail` skill applies to every build step, with the lean-code rules in AGENTS.md.
 
 ## 4. Plan in small steps
 

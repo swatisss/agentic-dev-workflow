@@ -16,7 +16,7 @@ Never edit a generated file; each one says so at the top. After editing a source
 
 | File | Owner |
 | --- | --- |
-| Navigator, reviewer, the seven skills, scripts, hook | The kit. Teams change them by PR to the kit repo |
+| Navigator, reviewer, our seven skills, the bundled copies of third-party skills, scripts, hook | The kit. Teams change them by PR to the kit repo |
 | AGENTS.md Project facts, CODEOWNERS | Each team |
 | `company-principles.md` | The kit owner, from review feedback |
 | `stack-checklists.md` | The kit owner, with teams adding their stack |
@@ -43,11 +43,11 @@ The drift report treats every skill in `template/.claude/skills/` as kit-owned, 
 - Teams update by copying the changed files from the template repo, then running `scripts/agentic/sync.sh`.
 - A team's improvement belongs in the kit: ask them to send it as a PR rather than keep a local change.
 
-## Community skills
+## Bundled third-party skills
 
-- Pin each pack to a reviewed commit in a team-owned mirror before team-wide rollout.
-- Review upstream changes monthly, like a dependency upgrade. Skills can run scripts with the developer's permissions.
-- If a community skill disappears or changes badly, Navigator falls back to doing the step itself. Update COMMUNITY-SKILLS.md.
+- They're copied into `template/.claude/skills/` at a pinned commit recorded in `template/.agentic/third-party/LICENSES.md`. Nothing installs from a marketplace, so teams only change when we release.
+- To update: re-copy the skill folders from upstream at a reviewed commit, update the pin, run `sync.sh` and `tests/test-kit.sh`, bump VERSION. Review the diff like a dependency upgrade; skills can run scripts with the developer's permissions.
+- Keep the MIT licence texts. If an upstream skill disappears or changes badly, we keep our copy.
 
 ## Keeping it lean
 

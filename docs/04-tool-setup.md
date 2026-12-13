@@ -10,7 +10,7 @@ What each tool reads, and anything a developer needs to do once. Formats checked
 | `.claude/settings.json` | Registers the session-start hook |
 | `.claude/hooks/navigator-context.sh` | Loads `.agentic/navigator.md` into every session (start, resume, clear, compact) |
 | `.claude/agents/reviewer.md` | The reviewer subagent: read, search and shell tools only |
-| `.claude/skills/` | The seven skills (the source copy) |
+| `.claude/skills/` | Our seven skills plus the bundled third-party skills (the source copy) |
 
 Once per developer:
 
@@ -21,7 +21,7 @@ Once per developer:
 
 Why a hook and not the `agent` setting: Claude Code can also run the whole session as a named agent (`"agent": "navigator"` in settings), but that replaces Claude Code's own system prompt. The hook adds Navigator on top of it, so developers keep everything Claude Code already does well.
 
-Optional: Matt Pocock's skills, Ponytail and Anthropic's Security Guidance plugin (see COMMUNITY-SKILLS.md). Bundled `/code-review` and `/security-review` are available to the reviewer.
+Matt Pocock's skills, Ponytail and the useful parts of Superpowers are bundled in the repo (see BUNDLED-SKILLS.md), so there is nothing to install. Optional: Anthropic's Security Guidance plugin for Critical work. Claude Code's own `/code-review` and `/security-review` are available to the reviewer.
 
 ## GitHub Copilot (VS Code and Copilot CLI)
 
@@ -56,4 +56,4 @@ To confirm in the pilot: that Cursor lists the reviewer as a subagent. If it doe
 ## All tools
 
 - Secret scan before each commit: `pip install pre-commit && pre-commit install`.
-- Community skills: `docs/agentic/COMMUNITY-SKILLS.md`.
+- Bundled skills: `docs/agentic/BUNDLED-SKILLS.md`.
