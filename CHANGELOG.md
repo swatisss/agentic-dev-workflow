@@ -1,0 +1,16 @@
+# Changelog
+
+## 2.0.0 (11 Dec 2026)
+
+- The kit is named agentic-dev-workflow (it was navigator-kit). Navigator stays the assistant's name.
+- Navigator replaces start-task: one assistant runs the workflow in all three tools, loaded automatically (Claude Code session-start hook, Copilot custom agent, Cursor always-on rule).
+- New reviewer agent: fresh context, read-only, two-pass review with findings by severity.
+- Levels are now Spike, Standard and Critical, set by risk rather than destination. Type of work (feature, bug fix, refactor, new project, incident follow-up, infrastructure) shapes the steps.
+- New skills: agentic-setup, project-setup, architecture-inception, verify-done, debug, skill-builder. production-readiness becomes critical-readiness.
+- Reference notes for the reviewer: architecture principles, security checklist, stack checklists, company principles.
+- One sync script builds every tool's copy from the sources; check.sh and drift-report.sh catch drift.
+- CI guardrails are now stack-agnostic; teams keep their own build and test CI.
+
+## 1.0.0 (11 Dec 2026)
+
+- First kit: AGENTS.md with Spike, Feature and Production modes; start-task and production-readiness skills; guardrails CI. Replaced by 2.0.0.

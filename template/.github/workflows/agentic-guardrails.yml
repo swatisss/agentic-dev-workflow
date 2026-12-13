@@ -1,0 +1,66 @@
+# Guardrails that hold whichever tool wrote the code. Stack-agnostic: your own CI runs the build and tests.
+# Pair with branch protection on main: require a pull request, an approving review,
+# code owner review, and this check plus your test check to pass.
+name: agentic-guardrails
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  guardrails:
+    runs-on: ubuntu-latest
+    env:
+      HEAD_REF: ${{ github.head_ref }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      PR_BODY: ${{ github.event.pull_request.body }}
+      # Keep in step with the risk paths in AGENTS.md (extended regex, matched against changed file paths).
+      RISK_PATHS: '(/auth/|/security/|/payment/|/billing/|migrations?/)'
+      LARGE_PR_LINES: '600'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Spike branches never merge to main
+        run: |
+          if [[ "$HEAD_REF" == spike/* ]]; then
+            echo "::error::Spike work is throwaway. Redo it at Standard or Critical level on a new branch."
+            exit 1
+          fi
+
+      - name: Secret scan
+        run: |
+          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.26.0 \
+            detect --source /repo --log-opts="$BASE_SHA..HEAD" --redact --exit-code 1
+
+      - name: Risk paths need the Critical level
+        run: |
+          changed=$(git diff --name-only "$BASE_SHA"...HEAD)
+          if echo "$changed" | grep -Eq "$RISK_PATHS"; then
+            if ! printf '%s' "$PR_BODY" | grep -qi 'Level: *Critical'; then
+              echo "::error::This change touches a risk path, so it runs at the Critical level. Set 'Level: Critical' in the PR description and complete the critical-readiness checklist."
+              exit 1
+            fi
+            if ! echo "$changed" | grep -q '^docs/features/'; then
+              echo "::warning::Risk-path change with no update to docs/features/. Check the living doc is still true."
+            fi
+          fi
+
+      - name: Flag new dependencies
+        run: |
+          files=$(git diff --name-only "$BASE_SHA"...HEAD | grep -E '(^|/)(pom\.xml|build\.gradle(\.kts)?|package\.json|pyproject\.toml|requirements[^/]*\.txt|go\.mod|Cargo\.toml|[^/]*\.csproj)$' || true)
+          if [ -n "$files" ]; then
+            echo "::warning::Dependency files changed. Say in the PR why each new dependency is needed:"
+            echo "$files"
+          fi
+
+      - name: Flag large PRs
+        run: |
+          lines=$(git diff --shortstat "$BASE_SHA"...HEAD | grep -Eo '[0-9]+ insertion' | grep -Eo '[0-9]+' || echo 0)
+          if [ "${lines:-0}" -gt "$LARGE_PR_LINES" ]; then
+            echo "::warning::$lines lines added. Large PRs are hard to review well; consider splitting."
+          fi

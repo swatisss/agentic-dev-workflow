@@ -1,0 +1,6 @@
+# Install once per clone: pip install pre-commit && pre-commit install
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.26.0   # bump to the latest release your team has reviewed
+    hooks:
+      - id: gitleaks

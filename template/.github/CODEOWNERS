@@ -1,0 +1,13 @@
+# Routes risky changes to the people who own those decisions.
+# Turn on "Require review from Code Owners" in branch protection, or this file only suggests reviewers.
+# Replace the team handles with your own (the agentic-setup skill can help).
+
+*                     @your-org/developers
+/docs/decisions/      @your-org/architects
+/docs/architecture/   @your-org/architects
+/AGENTS.md            @your-org/agentic-kit-owners
+/.agentic/            @your-org/agentic-kit-owners
+/.claude/             @your-org/agentic-kit-owners
+# Risk paths, for example:
+# /src/**/auth/       @your-org/security-reviewers
+# /src/**/payment/    @your-org/security-reviewers
