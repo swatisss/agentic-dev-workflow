@@ -21,7 +21,7 @@ git add -A; git commit -qm init
 
 bash "$KIT_DIR/scripts/install.sh" "$REPO" > "$WORK/install1.log"
 t "install adds AGENTS.md"              "[ -f AGENTS.md ]"
-t "install adds our 7 skills and the bundled ones" "[ \$(ls .claude/skills | wc -l) -ge 33 ] && [ -f .claude/skills/verify-done/SKILL.md ] && [ -f .claude/skills/tdd/SKILL.md ] && [ -f .claude/skills/ponytail/SKILL.md ]"
+t "install adds 19 default skills" "[ \$(ls .claude/skills | wc -l) -eq 19 ] && [ -f .claude/skills/verify-done/SKILL.md ] && [ -f .claude/skills/tdd/SKILL.md ] && [ -f .claude/skills/ponytail/SKILL.md ]"
 t "install keeps an existing file"      "grep -q '@sample/team' .github/CODEOWNERS && grep -q 'kept existing  .github/CODEOWNERS' '$WORK/install1.log'"
 t "install records the kit version"     "[ \"\$(cat .agentic/kit-version)\" = \"\$(cat '$KIT_DIR/VERSION')\" ]"
 t "Copilot gets Navigator and reviewer" "[ -f .github/agents/navigator.agent.md ] && [ -f .github/agents/reviewer.agent.md ]"
@@ -50,6 +50,9 @@ t "sync --check catches an unsynced edit"  "! bash scripts/agentic/sync.sh --che
 t "drift report catches a changed source"  "! bash '$KIT_DIR/scripts/drift-report.sh' '$REPO'"
 bash scripts/agentic/sync.sh >/dev/null
 t "sync fixes the tool copies"             "bash scripts/agentic/sync.sh --check"
+t "extras are off by default"           "[ -d docs/agentic/extras/writing-plans ] && [ ! -d .claude/skills/writing-plans ]"
+t "skill.sh enable copies to all tools" "bash scripts/agentic/skill.sh enable writing-plans >/dev/null && [ -f .claude/skills/writing-plans/SKILL.md ] && [ -f .github/skills/writing-plans/SKILL.md ] && [ -f .cursor/skills/writing-plans/SKILL.md ]"
+t "skill.sh disable removes it again"   "bash scripts/agentic/skill.sh disable writing-plans >/dev/null && [ ! -d .github/skills/writing-plans ] && bash scripts/agentic/sync.sh --check"
 git checkout -q -- . 2>/dev/null || true
 
 # A broken skill fails the health check

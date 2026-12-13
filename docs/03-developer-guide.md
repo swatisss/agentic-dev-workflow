@@ -4,7 +4,8 @@ Navigator is your pair-programming partner. You drive; it navigates. This page i
 
 ## First time in a repo
 
-1. Nothing to install: every skill Navigator uses is bundled in the repo (`docs/agentic/BUNDLED-SKILLS.md`).
+1. Nothing to install: every skill Navigator uses is bundled in the repo (`docs/agentic/BUNDLED-SKILLS.md`). You never need to remember skill names; Navigator calls them.
+   You can always say **"skip the questions"**, **"go deeper"** or **"just build it"**.
 2. Open the repo in your tool and say `setup`. If the project facts are already filled in, it just checks everything's wired up.
 3. In Copilot, pick **navigator** in the agent picker. In Claude Code and Cursor it's on already.
 

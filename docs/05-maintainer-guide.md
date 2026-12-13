@@ -47,6 +47,7 @@ The drift report treats every skill in `template/.claude/skills/` as kit-owned, 
 
 - They're copied into `template/.claude/skills/` at a pinned commit recorded in `template/.agentic/third-party/LICENSES.md`. Nothing installs from a marketplace, so teams only change when we release.
 - To update: re-copy the skill folders from upstream at a reviewed commit, update the pin, run `sync.sh` and `tests/test-kit.sh`, bump VERSION. Review the diff like a dependency upgrade; skills can run scripts with the developer's permissions.
+- Default-on skills are in `.claude/skills/`; the rest are in `docs/agentic/extras/`. Keep the default set small: add to it only when Navigator calls the skill. Review usage monthly and demote unused skills to extras.
 - Keep the MIT licence texts. If an upstream skill disappears or changes badly, we keep our copy.
 
 ## Keeping it lean

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.2.0 (13 Dec 2026)
+
+- Default plus extras: 19 skills on by default; 14 (spec and ticket skills, architecture and retro passes, the Superpowers planning and execution skills) moved to `docs/agentic/extras/`, off until a team runs `scripts/agentic/skill.sh enable <name>`. Fewer overlapping instructions, more predictable Navigator.
+- New `scripts/agentic/skill.sh` (list, enable, disable); tests cover it.
+
 ## 2.1.1 (13 Dec 2026)
 
 - Navigator now says to actually invoke each skill. In the pilot it was imitating skills inline and never calling them; after the change it calls `tdd` before building.

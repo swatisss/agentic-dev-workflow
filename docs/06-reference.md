@@ -21,13 +21,13 @@
 
 ## Bundled third-party skills
 
-All are in each repo's skills folder. The full list, with what Navigator uses each for, is in `docs/agentic/BUNDLED-SKILLS.md`; licences and pins are in `.agentic/third-party/LICENSES.md`.
+19 skills are on by default in each repo's skills folder; 14 more are in `docs/agentic/extras/` and turn on with `scripts/agentic/skill.sh enable <name>`. The full list, with what Navigator uses each for, is in `docs/agentic/BUNDLED-SKILLS.md`; licences and pins are in `.agentic/third-party/LICENSES.md`.
 
 | Pack | Author | Used for |
 | --- | --- | --- |
-| Matt Pocock's skills | Matt Pocock | Questions, specs and tickets, prototype, tdd, code-review, pr, architecture, retro |
+| Matt Pocock's skills | Matt Pocock | Questions, prototype, tdd, code-review, pr (specs, tickets, architecture and retro are extras) |
 | Ponytail | Dietrich Gebert | Lean building at every build step |
-| Superpowers (selected) | Jesse Vincent | Plans, subagent-driven execution, worktrees, review handling, finishing a branch |
+| Superpowers (selected, all extras) | Jesse Vincent | Plans, subagent-driven execution, worktrees, review handling, finishing a branch |
 | /code-review, /security-review | Claude Code, built in | Reviewer, for Claude Code users |
 
 ## Files in each repo
