@@ -1,6 +1,6 @@
 # agentic-dev-workflow
 
-An AI-assisted development workflow for teams using Claude Code, GitHub Copilot or Cursor, with Navigator, a pair-programming assistant that runs it. Version 2.0.0.
+An AI-assisted development workflow for teams using Claude Code, GitHub Copilot or Cursor, with Navigator, a pair-programming assistant that runs it. Version 2.0.1.
 
 Every developer gets **Navigator**, a pair-programming assistant that runs the workflow for them: it picks how much process a task needs, asks questions only when the ask is unclear, calls the right skill at each step, has the work checked by a **reviewer** in a fresh context, and comes back to the developer at four set points. Developers hand over the judgment, not the decisions.
 
