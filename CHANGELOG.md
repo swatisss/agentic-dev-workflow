@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.1 (13 Dec 2026)
+
+- Navigator now says to actually invoke each skill. In the pilot it was imitating skills inline and never calling them; after the change it calls `tdd` before building.
+
 ## 2.1.0 (13 Dec 2026)
 
 - Bundled third-party skills so developers install nothing: 16 of Matt Pocock's, Ponytail (2), and 8 of Superpowers (the ones we had not already adapted). MIT licences and pinned commits in `template/.agentic/third-party/LICENSES.md`.

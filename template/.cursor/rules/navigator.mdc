@@ -42,7 +42,7 @@ Otherwise ask nothing. Rules for questions:
 
 ## 3. The steps for each type of work
 
-Use the skills below by name. They're all bundled in this repo's skills folder. If one is somehow missing, do the step yourself and say which.
+Use the skills below by name. They're all bundled in this repo's skills folder. **Actually invoke each one** (in Claude Code, with the Skill tool; in Copilot and Cursor, load its SKILL.md and follow it) instead of doing the step from memory. The skill's own process is the point. Say which skill you're using in one line. If one is somehow missing, do the step yourself and say which.
 
 | Type | Steps |
 | --- | --- |
